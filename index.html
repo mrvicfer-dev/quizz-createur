@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Es-tu prêt à vivre de ton contenu ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --black2: #141414;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --border-hover: #444;
+    --accent: #c8f135;
+    --accent-dim: rgba(200,241,53,0.12);
+    --accent-dim2: rgba(200,241,53,0.06);
+    --white: #f5f0e8;
+    --muted: #888;
+    --p1: #34c989;
+    --p1-bg: rgba(52,201,137,0.1);
+    --p2: #7c6fef;
+    --p2-bg: rgba(124,111,239,0.1);
+    --p3: #e86a3a;
+    --p3-bg: rgba(232,106,58,0.1);
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .main-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .progress-pct {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .progress-track {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 2rem 1.5rem;
+    display: none;
+    animation: slideUp 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .q-card.active { display: block; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  /* OPTIONS */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .opt {
+    background: var(--black2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.45;
+    transition: border-color 0.12s, background 0.12s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .opt-letter {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .opt:hover {
+    border-color: var(--border-hover);
+    background: #1f1f1f;
+  }
+
+  .opt.selected {
+    border-color: var(--accent);
+    background: var(--accent-dim2);
+    transform: scale(0.995);
+  }
+
+  .opt.selected .opt-letter {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  .opt.flash {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    transform: scale(0.993);
+  }
+
+  .opt.flash .opt-letter {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  /* BACK */
+  .back-btn {
+    background: none;
+    border: none;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.05em;
+    transition: color 0.15s;
+  }
+
+  .back-btn:hover { color: var(--white); }
+
+  /* RESULTS */
+  .result {
+    display: none;
+    animation: slideUp 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .result.active { display: block; }
+
+  .result-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+  }
+
+  .profile-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+
+  .tag-p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid rgba(52,201,137,0.25); }
+  .tag-p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid rgba(124,111,239,0.25); }
+  .tag-p3 { background: var(--p3-bg); color: var(--p3); border: 1px solid rgba(232,106,58,0.25); }
+
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .result-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.5rem 0;
+  }
+
+  .result-body {
+    font-size: 14.5px;
+    color: #b0aca3;
+    line-height: 1.75;
+  }
+
+  .result-body p { margin-bottom: 1rem; }
+  .result-body p:last-child { margin-bottom: 0; }
+
+  .result-body strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .cta-wrap {
+    margin-top: 2rem;
+  }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s, transform 0.12s;
+    letter-spacing: 0.01em;
+  }
+
+  .cta-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .cta-btn:active { transform: scale(0.99); }
+
+  .cta-p1 { background: var(--accent); color: var(--black); }
+  .cta-p2 { background: var(--p2); color: #fff; }
+  .cta-p3 { background: var(--p3); color: #fff; }
+
+  .cta-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  /* FOOTER */
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="header">
+    <p class="eyebrow">Diagnostic gratuit</p>
+    <h1 class="main-title">Es-tu prêt à vivre<br>de <em>ton contenu</em>&nbsp;?</h1>
+    <p class="subtitle">8 questions pour identifier où tu en es — et ce qu'il te faut pour franchir le cap.</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span class="progress-label">Progression</span>
+      <span class="progress-pct" id="pct-label">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progress"></div></div>
+  </div>
+
+  <div id="steps">
+
+    <div class="q-card active" data-q="1">
+      <p class="q-num">Question 1 sur 8</p>
+      <p class="q-text">Est-ce que tu publies du contenu en ce moment&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":3,"p2":0,"p3":0}'><span class="opt-letter">A</span>Non, je n'ai pas encore commencé — c'est encore un projet dans ma tête</button>
+        <button class="opt" data-score='{"p1":1,"p2":2,"p3":0}'><span class="opt-letter">B</span>J'ai publié 1 ou 2 vidéos pour tester, mais rien de régulier</button>
+        <button class="opt" data-score='{"p1":0,"p2":3,"p3":0}'><span class="opt-letter">C</span>Je publie, mais de façon irrégulière — quand j'ai le temps</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Oui, je publie régulièrement depuis plusieurs mois</button>
+      </div>
+      <button class="back-btn" style="visibility:hidden">← Retour</button>
+    </div>
+
+    <div class="q-card" data-q="2">
+      <p class="q-num">Question 2 sur 8</p>
+      <p class="q-text">Tu as une expertise que des gens te demandent déjà&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":3,"p2":0,"p3":0}'><span class="opt-letter">A</span>Non, je cherche encore quel sujet traiter</button>
+        <button class="opt" data-score='{"p1":1,"p2":2,"p3":0}'><span class="opt-letter">B</span>J'ai des connaissances, mais je ne sais pas si ça intéresse vraiment</button>
+        <button class="opt" data-score='{"p1":0,"p2":2,"p3":1}'><span class="opt-letter">C</span>Oui, on me pose des questions — mais je n'en fais rien encore</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Oui, et j'ai déjà été payé pour cette expertise</button>
+      </div>
+      <button class="back-btn" onclick="prev(2)">← Retour</button>
+    </div>
+
+    <div class="q-card" data-q="3">
+      <p class="q-num">Question 3 sur 8</p>
+      <p class="q-text">Combien de temps tu peux consacrer à la création de contenu chaque semaine&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":2,"p2":1,"p3":0}'><span class="opt-letter">A</span>Moins de 2h — c'est vraiment compliqué pour moi</button>
+        <button class="opt" data-score='{"p1":1,"p2":2,"p3":0}'><span class="opt-letter">B</span>Entre 2h et 5h</button>
+        <button class="opt" data-score='{"p1":0,"p2":2,"p3":1}'><span class="opt-letter">C</span>Entre 5h et 10h</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Plus de 10h — la création est déjà une priorité dans ma semaine</button>
+      </div>
+      <button class="back-btn" onclick="prev(3)">← Retour</button>
+    </div>
+
+    <div class="q-card" data-q="4">
+      <p class="q-num">Question 4 sur 8</p>
+      <p class="q-text">Quelle est ta meilleure performance sur une vidéo jusqu'ici&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":3,"p2":0,"p3":0}'><span class="opt-letter">A</span>Je n'ai pas encore publié de vidéo</button>
+        <button class="opt" data-score='{"p1":0,"p2":3,"p3":0}'><span class="opt-letter">B</span>Moins de 5 000 vues</button>
+        <button class="opt" data-score='{"p1":0,"p2":1,"p3":2}'><span class="opt-letter">C</span>Entre 5 000 et 50 000 vues</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Plus de 50 000 vues</button>
+      </div>
+      <button class="back-btn" onclick="prev(4)">← Retour</button>
+    </div>
+
+    <div class="q-card" data-q="5">
+      <p class="q-num">Question 5 sur 8</p>
+      <p class="q-text">Est-ce que tu as une offre — formation, coaching, service — que tu vends ou que tu voudrais vendre&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":3,"p2":0,"p3":0}'><span class="opt-letter">A</span>Non, je ne sais pas encore quoi vendre</button>
+        <button class="opt" data-score='{"p1":1,"p2":2,"p3":0}'><span class="opt-letter">B</span>J'ai une idée, mais c'est flou — rien de formalisé</button>
+        <button class="opt" data-score='{"p1":0,"p2":2,"p3":1}'><span class="opt-letter">C</span>J'ai une idée précise mais je n'ai pas encore lancé</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Oui, j'ai une offre — mais elle se vend insuffisamment</button>
+      </div>
+      <button class="back-btn" onclick="prev(5)">← Retour</button>
+    </div>
+
+    <div class="q-card" data-q="6">
+      <p class="q-num">Question 6 sur 8</p>
+      <p class="q-text">Comment tu vis le fait de te montrer en vidéo et d'assumer une posture d'expert&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":3,"p2":0,"p3":0}'><span class="opt-letter">A</span>C'est un vrai frein — je ne me sens pas légitime pour l'instant</button>
+        <button class="opt" data-score='{"p1":1,"p2":2,"p3":0}'><span class="opt-letter">B</span>J'ai du mal — je publie mais le regard des autres me pèse encore</button>
+        <button class="opt" data-score='{"p1":0,"p2":2,"p3":1}'><span class="opt-letter">C</span>Je suis à l'aise devant la caméra, mais l'autorité ne vient pas encore naturellement</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Je suis à l'aise — j'assume complètement ma posture et mon point de vue</button>
+      </div>
+      <button class="back-btn" onclick="prev(6)">← Retour</button>
+    </div>
+
+    <div class="q-card" data-q="7">
+      <p class="q-num">Question 7 sur 8</p>
+      <p class="q-text">Quand tu penses à vivre de ton contenu, qu'est-ce qui te semble le plus loin&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":3,"p2":0,"p3":0}'><span class="opt-letter">A</span>Tout — je ne sais même pas par où commencer</button>
+        <button class="opt" data-score='{"p1":0,"p2":3,"p3":0}'><span class="opt-letter">B</span>Passer à une cadence régulière et créer des vidéos qui marchent vraiment</button>
+        <button class="opt" data-score='{"p1":0,"p2":1,"p3":2}'><span class="opt-letter">C</span>Transformer mon audience en clients — les vues sont là, pas les revenus</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Scaler — j'ai un modèle qui fonctionne mais pas assez pour en vivre vraiment</button>
+      </div>
+      <button class="back-btn" onclick="prev(7)">← Retour</button>
+    </div>
+
+    <div class="q-card" data-q="8">
+      <p class="q-num">Question 8 sur 8</p>
+      <p class="q-text">Dans 12 mois, tu te vois où&nbsp;?</p>
+      <div class="options">
+        <button class="opt" data-score='{"p1":3,"p2":0,"p3":0}'><span class="opt-letter">A</span>J'ai lancé ma chaîne et je publie régulièrement mes premières vidéos</button>
+        <button class="opt" data-score='{"p1":0,"p2":3,"p3":0}'><span class="opt-letter">B</span>J'ai une chaîne qui tourne, une première offre, et mes premières ventes</button>
+        <button class="opt" data-score='{"p1":0,"p2":1,"p3":2}'><span class="opt-letter">C</span>Je génère un revenu complémentaire significatif grâce à mon contenu</button>
+        <button class="opt" data-score='{"p1":0,"p2":0,"p3":3}'><span class="opt-letter">D</span>Je vis à 100% de mon contenu — c'est mon activité principale</button>
+      </div>
+      <button class="back-btn" onclick="prev(8)">← Retour</button>
+    </div>
+
+  </div>
+
+  <!-- RESULTS -->
+  <div class="result" id="result-p1">
+    <div class="result-card">
+      <span class="profile-tag tag-p1">Profil — Le départ</span>
+      <h2 class="result-title">Tu es prêt à te lancer.<br>Ce qu'il te faut, c'est un cap clair.</h2>
+      <div class="result-divider"></div>
+      <div class="result-body">
+        <p>Tu as l'envie — et c'est déjà beaucoup. Mais pour l'instant, tu es dans la phase où tout semble flou : quel sujet traiter, comment se positionner, comment trouver le temps, comment oser se montrer. C'est normal. Tout le monde commence là.</p>
+        <p>La différence entre ceux qui réussissent et les autres, ce n'est pas le talent. C'est d'avoir posé les bonnes bases dès le départ — choisir le bon angle, comprendre comment l'algorithme fonctionne, et produire sans y passer sa vie.</p>
+        <p>Ce que je te propose, c'est de rejoindre ma liste email. Je partage régulièrement ce que j'ai appris en construisant une chaîne qui génère des revenus — sans fioritures, sans stratégies miracles. <strong>Juste ce qui marche vraiment.</strong></p>
+      </div>
+      <div class="cta-wrap">
+        <a href="https://artisanatrhetorique.podia.com/cercles-des-orateurs" class="cta-btn cta-p1" target="_blank">Rejoindre la liste — c'est gratuit →</a>
+        <p class="cta-note">Pas de spam. Tu te désinscris quand tu veux.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="result" id="result-p2">
+    <div class="result-card">
+      <span class="profile-tag tag-p2">Profil — La structuration</span>
+      <h2 class="result-title">Tu as commencé.<br>Maintenant, il faut passer à la vitesse supérieure.</h2>
+      <div class="result-divider"></div>
+      <div class="result-body">
+        <p>Tu publies — ou tu essaies de publier — mais tu n'as pas encore trouvé ton rythme. Les vidéos te prennent trop de temps, les résultats sont décevants, et tu ne sais pas exactement pourquoi certaines fonctionnent et d'autres pas.</p>
+        <p>Ce qu'il te faut, ce n'est pas plus de motivation. C'est une méthode. Une routine qui te permette de produire des vidéos avec un fort potentiel de viralité, sans y consacrer ta semaine entière.</p>
+        <p>C'est exactement ce que j'enseigne dans <strong>Turbo Vidéo</strong> : comment créer des vidéos rentables en 1h chrono. Tu vas apprendre à choisir les bons sujets, à structurer un format qui accroche, et à t'installer dans une cadence que tu peux tenir sur le long terme. <strong>Tu te professionnalises sans t'épuiser.</strong></p>
+      </div>
+      <div class="cta-wrap">
+        <a href="https://artisanatrhetorique.podia.com/turbo-videos-des-videos-rentables-en-1-heure-chrono?coupon=GOFREE" class="cta-btn cta-p2" target="_blank">Accéder à Turbo Vidéo →</a>
+        <p class="cta-note">Offre spéciale incluse dans ce lien.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="result" id="result-p3">
+    <div class="result-card">
+      <span class="profile-tag tag-p3">Profil — Le décollage</span>
+      <h2 class="result-title">Tu publies. Tu as des vues.<br>Mais tu ne vis pas encore de ton contenu.</h2>
+      <div class="result-divider"></div>
+      <div class="result-body">
+        <p>Tu as fait le plus dur : tu as construit une présence, tu as un format, tu as une audience qui t'écoute. Tu es le genre de créateur qui a compris que la régularité, ça compte — et tu l'appliques.</p>
+        <p>Mais tu es face à un paradoxe frustrant : les vues arrivent, les gens regardent, et pourtant les revenus ne suivent pas. Peut-être que ton offre n'est pas assez visible. Peut-être que l'appel à l'action ne convertit pas. Peut-être que ton positionnement n'est pas encore assez précis pour que les gens sachent exactement pourquoi acheter chez toi plutôt qu'ailleurs.</p>
+        <p>Ce n'est pas un problème de contenu. C'est un problème de stratégie. Et c'est précisément ce que je travaille en coaching individuel : <strong>identifier ce qui bloque, clarifier ton modèle économique, et construire un système qui transforme ton audience en clients.</strong> Tu as déjà les fondations. Il te manque l'architecture.</p>
+      </div>
+      <div class="cta-wrap">
+        <a href="https://artisanatrhetorique.podia.com/la-consultation-rhetorique" class="cta-btn cta-p3" target="_blank">En savoir plus sur le coaching →</a>
+        <p class="cta-note">Places limitées. Session individuelle avec Victor Ferry.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">Victor Ferry · <a href="https://victorferry.fr" style="color:#555;text-decoration:none;">victorferry.fr</a></p>
+</div>
+
+<script>
+const scores = { p1: 0, p2: 0, p3: 0 };
+const answers = {};
+const TOTAL = 8;
+let current = 1;
+
+function setProgress(step) {
+  const pct = Math.round(((step - 1) / TOTAL) * 100);
+  document.getElementById('progress').style.width = pct + '%';
+  document.getElementById('pct-label').textContent = pct + '%';
+}
+
+function goTo(n) {
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('active'));
+  const el = document.querySelector('.q-card[data-q="' + n + '"]');
+  if (el) { el.classList.add('active'); current = n; setProgress(n); }
+}
+
+function prev(from) { if (from > 1) goTo(from - 1); }
+
+function showResult() {
+  document.getElementById('steps').style.display = 'none';
+  document.getElementById('progress').style.width = '100%';
+  document.getElementById('pct-label').textContent = '100%';
+  let w = 'p1';
+  if (scores.p2 > scores[w]) w = 'p2';
+  if (scores.p3 > scores[w]) w = 'p3';
+  document.getElementById('result-' + w).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.opt').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const card = this.closest('.q-card');
+    const q = parseInt(card.dataset.q);
+    const s = JSON.parse(this.dataset.score);
+    if (answers[q]) { scores.p1 -= answers[q].p1; scores.p2 -= answers[q].p2; scores.p3 -= answers[q].p3; }
+    answers[q] = s;
+    scores.p1 += s.p1; scores.p2 += s.p2; scores.p3 += s.p3;
+    card.querySelectorAll('.opt').forEach(b => b.classList.remove('flash', 'selected'));
+    this.classList.add('flash');
+    setTimeout(() => {
+      if (q < TOTAL) goTo(q + 1);
+      else showResult();
+    }, 230);
+  });
+});
+
+setProgress(1);
+</script>
+</body>
+</html>
